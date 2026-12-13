@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TIDEWARDENS — 6 Wardens, 3 Reefs, 14 Foes, 3 Tides</title>
+<title>TIDEWARDENS — 8 Wardens, 6 Reefs, 36 Foes, 12 Relics, 3 Bosses, 3 Tides</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -13,11 +13,11 @@
       <div class="sigil" aria-hidden="true"><span></span></div>
       <div>
         <h1>TIDEWARDENS</h1>
-        <p>6 Wardens &middot; 3 Reefs &middot; 14 Foes &middot; 3 Tides</p>
+        <p>8 Wardens &middot; 6 Reefs &middot; 36 Foes &middot; 12 Relics &middot; 3 Bosses &middot; 3 Tides</p>
       </div>
     </div>
     <div class="headstats">
-      <div class="stat"><label>Reef</label><strong id="hReef">1 / 3</strong></div>
+      <div class="stat"><label>Reef</label><strong id="hReef">1 / 6</strong></div>
       <div class="stat"><label>Round</label><strong id="hRound">1</strong></div>
       <div class="stat tide"><label>Tide</label><strong id="hTide">Low</strong></div>
       <div class="stat"><label>Foes left</label><strong id="hFoes">4</strong></div>
@@ -25,6 +25,8 @@
       <button id="btnHelp" class="ghost" title="How to play (H)">How to play</button>
     </div>
   </header>
+
+  <div id="relicBar" class="hidden" aria-label="Drafted relics"></div>
 
   <main>
     <section id="boardWrap">
@@ -38,6 +40,7 @@
           <h2 id="ovTitle">TIDEWARDENS</h2>
           <p id="ovText"></p>
           <div id="ovStats"></div>
+          <div id="ovRelics"></div>
           <button id="ovBtn" class="primary">Deploy the Wardens</button>
           <p class="small" id="ovSmall"></p>
         </div>
@@ -70,7 +73,7 @@
           <button id="btnUndo" class="act">U · Undo move</button>
           <button id="btnWait" class="act warn">Space · Wait / End turn</button>
         </div>
-        <div id="terrainInfo">Terrain: hover a tile. Coral &amp; kelp give cover; deep water blocks most units; the tide changes shallow water every 2 rounds.</div>
+        <div id="terrainInfo">Terrain: hover a tile. Coral &amp; kelp give cover; deep water blocks most units; chevron currents drift whoever stands on them each round; the tide changes shallow water every 2 rounds.</div>
       </section>
 
       <section class="box grow" id="logBox">
@@ -79,7 +82,7 @@
       </section>
     </aside>
   </main>
-  <footer>An original reef-defence tactics game. Push foes into deep water, mark them with lantern light, crack their shells — then strike before the tide turns.</footer>
+  <footer>An original reef-defence tactics game: 8 Wardens, 6 reefs, 36 foes, 12 draftable relics, 3 bosses. Mark them, crack them, chain them, shove them into the deep — then strike before the tide turns.</footer>
 </div>
 <script src="js/data.js"></script>
 <script src="js/board.js"></script>

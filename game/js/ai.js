@@ -1,6 +1,6 @@
 /* Foe AI: every foe scores every tile it can reach against every warden it
    could strike from there — expected damage, kills, cover, and how exposed
-   the tile leaves it. Snails shield, the Captain rallies, the rest hunt. */
+   the tile leaves it. Snails shield, bosses rally their crew, the rest hunt. */
 (function () {
   'use strict';
   var TW = window.TW;
@@ -39,7 +39,7 @@
         var score = expected * 2.2 + groundBonus - danger;
         if (p.dmg >= w.hp + w.status.shield) score += 26;          /* secure the kill */
         if (w.hp <= w.maxHp * 0.4) score += 5;                     /* finish the wounded */
-        if (w.cls === 'Tidecaller' || w.cls === 'Lantern Scout') score += 3.5; /* hunt support */
+        if (w.cls === 'Tidecaller' || w.cls === 'Lantern Scout' || w.cls === 'Brine Alchemist' || w.cls === 'Squall Herald') score += 3.5; /* hunt support */
         if (p.counter) score -= p.counter.dmg * p.counter.hit / 100 * 0.9;
         if (!best || score > best.score) best = { score: score, node: node, target: w, action: 'attack' };
       });
@@ -64,8 +64,8 @@
         return { path: [{ x: foe.x, y: foe.y }], target: friend, action: 'shield' };
       }
     }
-    /* Hermit Captain: rally the crew when they are gathered and unbuffed. */
-    if (foe.cls === 'Hermit Captain' && foe.cooldown <= 0) {
+    /* Any boss (Captain, Matriarch, Leviathan): rally the crew when gathered and unbuffed. */
+    if (foe.boss && foe.cooldown <= 0) {
       var crew = alive(G, 'foe').filter(function (f) {
         return f !== foe && f.status.rallied === 0 && TW.dist(foe, f) <= 3;
       });

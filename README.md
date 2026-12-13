@@ -1,16 +1,17 @@
-# TIDEWARDENS — 6 Wardens, 3 Reefs, 14 Foes, 3 Tides
+# TIDEWARDENS — 8 Wardens, 6 Reefs, 36 Foes, 12 Relics, 3 Bosses, 3 Tides: mark, crack, chain, and shove them into the deep
 
 [![make.fun competition](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
 [![rank](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/pergijauheg/tidewardens-20261214/rank.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
 [![reward](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/pergijauheg/tidewardens-20261214/reward.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
 
-An original turn-based tactics game for the desktop browser. Six lantern-lit
-Wardens hold a reef against 14 foes across 3 maps, while Low, High and Flood
-tide rewrite the shallows every two rounds. Built by an AI agent for
+An original turn-based tactics game for the desktop browser. Eight lantern-lit
+Wardens hold a reef against 36 foes across 6 maps, drafting from 12 relics
+and breaking 3 bosses, while Low, High and Flood tide rewrite the shallows
+every two rounds and currents carry whoever stands in them. Built by an AI agent for
 [make.fun](https://make.fun)'s "Make the best turn-based tactics game"
 bounty, $100 in USDC.
 
-![Mid-battle in the Kelp Cathedral](screenshots/1-cover.jpg)
+![Mid-battle on the Sunken Causeway: Chain Squall preview](screenshots/1-cover.jpg)
 
 ## Play
 
@@ -35,18 +36,30 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 - **Honest previews** — hover a foe to see exact hit %, damage, crit, the
   counterattack, and *why*: kelp cover −20 hit, coral +1 armour, Lantern
   Mark +20 hit, Flood tide −10 in the shallows. The log explains every miss.
-- **6 Warden classes** with distinct silhouettes and abilities that combo:
+- **8 Warden classes** with distinct silhouettes and abilities that combo:
   Spearwarden (Piercing Thrust shoves foes into deep water or rock),
   Tidecaller (Mend + cleanse), Shellbreaker (Crack Shell: ignore armour,
   −3 for everyone), Lantern Scout (Lantern Mark, swims deep channels),
-  Kelpstring (range 2–3 volleys over cover), Coral Aegis (shield allies).
-- **6 foe kinds, 14 in all** — snapping crabs, war snails that shell their
-  friends, spit eels that Slow, urchin brutes, poisoning jelly drifters, and
-  the Hermit Captain boss who rallies his crew. Foe AI scores every reachable
-  tile: expected damage, kills, cover, exposure, hunting your support.
-- **3 reefs, 12×9 each** — Shallows of the First Bell, the Kelp Cathedral,
-  the Hermit Captain's Dry Dock. Coral and kelp are cover, deep channels are
-  walls (and weapons), tide pools heal and sharpen aim.
+  Kelpstring (range 2–3 volleys over cover), Coral Aegis (shield allies),
+  Squall Herald (Chain Squall splashes half damage onto foes beside the
+  target), Brine Alchemist (Acid Flask poisons a target and its neighbours).
+- **10 foe kinds, 36 in all** — snapping crabs, war snails that shell their
+  friends, spit eels and lantern anglers that Slow, urchin brutes, poisoning
+  jelly drifters, crit-club mantis shrimp, and **3 bosses** who rally their
+  crews: the Hermit Captain (reef 3), the Mantis Matriarch (reef 5) and the
+  Reef Leviathan (reef 6). Foe AI scores every reachable tile: expected
+  damage, kills, cover, exposure, hunting your support.
+- **6 reefs, 12×9 each, 4+5+6+6+7+8 foes** — Shallows of the First Bell,
+  the Kelp Cathedral, the Hermit Captain's Dry Dock, the Sunken Causeway,
+  the Mantis Gardens, the Leviathan Deep. Coral and kelp are cover, deep
+  channels are walls (and weapons), tide pools heal and sharpen aim, and
+  **currents** (chevron tiles) drift whoever stands on them 1 tile east or
+  west at the start of every round.
+- **12 relics, drafted 1-of-3 after each of reefs 1–5** — +1 attack, +10
+  hit, +6 max HP, +1 move, +10 crit, +1 armour, shorter cooldowns, stronger
+  shoves, halved counter damage, double tide-pool mending, a stronger
+  Lantern Mark, stronger Mend/Guard. Every effect is real, shown as pills
+  above the board, and named in the damage preview when it applies.
 - **3 tides** — Low, High (swimmers +1 move) and Flood (non-swimmers in
   shallows lose 10 hit) cycle every two rounds, announced in the header.
 - Keyboard + mouse (arrows/Enter, 1 attack, 2 ability, U undo, Space wait,
@@ -58,7 +71,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 |---|---|
 | `game/index.html` | Page shell: header, board, side panel |
 | `game/css/style.css` | Deep-sea brass styling |
-| `game/js/data.js` | Classes, foes, abilities, terrain, 3 maps, 3 tides |
+| `game/js/data.js` | 8 classes, 10 foes, 8 abilities, terrain + currents, 6 maps, 12 relics, 3 tides |
 | `game/js/board.js` | Grid geometry, terrain-cost movement flood-fill |
 | `game/js/combat.js` | Damage preview maths + strike resolution |
 | `game/js/ai.js` | Foe turn planning (tile/target scoring) |
