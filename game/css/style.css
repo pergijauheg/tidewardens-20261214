@@ -1,0 +1,91 @@
+/* TIDEWARDENS — deep-sea brass and lantern gold */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#eaf6f2;--muted:#9fc4bb;--deep:#06222b;--panel:#0a303c;--panel2:#0d3d4b;
+  --line:#1d5a68;--gold:#f2c14e;--gold2:#ffdf8a;--teal:#2fd4b6;--red:#ff6b5e;--purple:#c792ff;
+}
+html,body{background:radial-gradient(1200px 700px at 30% -10%,#11495c 0%,#06222b 55%,#04161d 100%);color:var(--ink);
+  font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif;min-height:100vh}
+#app{max-width:1280px;margin:0 auto;padding:10px 14px 6px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:2px 2px 8px}
+.brand{display:flex;align-items:center;gap:12px}
+.sigil{width:46px;height:46px;border:2px solid var(--gold);border-radius:50%;position:relative;
+  background:radial-gradient(circle at 50% 38%,#ffe9a8 0 18%,#b97e1e 19% 30%,#0d3d4b 31%)}
+.sigil span{position:absolute;left:6px;right:6px;bottom:9px;height:12px;border-top:3px solid var(--teal);
+  border-radius:50%;box-shadow:0 5px 0 -2px var(--teal)}
+h1{font-size:34px;letter-spacing:4px;color:var(--gold2);text-shadow:0 2px 0 #7a5410,0 4px 14px rgba(0,0,0,.5);line-height:1}
+.brand p{color:var(--muted);letter-spacing:1.5px;font-size:13px;margin-top:3px;text-transform:uppercase}
+.headstats{display:flex;align-items:stretch;gap:8px}
+.stat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:10px;
+  padding:5px 12px;text-align:center;min-width:78px}
+.stat label{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.stat strong{font-size:19px;color:#fff}
+.stat.tide strong{color:var(--teal)}
+button{font-family:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line);
+  background:linear-gradient(180deg,#12505f,#0b3644);color:var(--ink);padding:8px 12px;font-size:14px}
+button:hover:not(:disabled){border-color:var(--gold);color:var(--gold2)}
+button:disabled{opacity:.38;cursor:default}
+button.primary{background:linear-gradient(180deg,#ffd76e,#e0a52e);color:#3a2703;font-weight:bold;border-color:#ffe9a8}
+button.primary:hover:not(:disabled){color:#201503}
+button.warn{border-color:#8a5a2b}
+button.ghost{align-self:center}
+main{display:flex;gap:12px;align-items:flex-start}
+#boardWrap{position:relative;flex:0 0 788px}
+#objective{background:linear-gradient(90deg,#0d4254,#0a303c);border:1px solid var(--line);border-bottom:none;
+  border-radius:12px 12px 0 0;padding:7px 12px;font-size:14px}
+#objective strong{color:var(--gold2)}
+#tideNote{color:var(--teal);margin-left:8px}
+#board{display:block;border:2px solid var(--line);border-radius:0 0 12px 12px;background:#0a3a4a;
+  box-shadow:0 14px 34px rgba(0,0,0,.45);outline:none;cursor:pointer}
+#board:focus{border-color:var(--gold)}
+#hint{font-size:12.5px;color:var(--muted);padding:6px 2px 0;line-height:1.5}
+#hint b{color:var(--gold2)}
+#panel{flex:1;display:flex;flex-direction:column;gap:9px;min-width:330px}
+.box{background:linear-gradient(180deg,rgba(17,74,92,.92),rgba(9,44,56,.96));border:1px solid var(--line);
+  border-radius:12px;padding:9px 12px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.box h3{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold2);margin-bottom:7px}
+.box h3 .sub{color:var(--muted);letter-spacing:0;text-transform:none;font-size:11.5px}
+#turnOrder{display:flex;flex-wrap:wrap;gap:5px}
+.chip{display:flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;
+  padding:2px 8px 2px 3px;font-size:12px;background:rgba(4,26,34,.55)}
+.chip .dot{width:17px;height:17px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:bold;color:#06222b}
+.chip.foe .dot{background:#ff9a7a}.chip.warden .dot{background:var(--teal)}
+.chip.now{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 12px rgba(242,193,78,.45);color:#fff;font-weight:bold}
+.chip.done{opacity:.42}.chip.dead{opacity:.25;text-decoration:line-through}
+#unitName{font-size:19px;letter-spacing:1px;text-transform:none}
+#unitMeta{color:var(--muted);font-size:13px;margin:-3px 0 7px}
+.hpbar{position:relative;height:18px;background:#04202a;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+#unitHpFill{height:100%;background:linear-gradient(90deg,#1fae8c,#5ee8b0);transition:width .35s}
+.hpbar span{position:absolute;inset:0;text-align:center;font-size:12px;font-weight:bold;line-height:17px;
+  text-shadow:0 1px 2px #000}
+#unitStats{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 6px}
+.pill{background:rgba(4,26,34,.6);border:1px solid var(--line);border-radius:7px;padding:2px 8px;font-size:12.5px}
+.pill b{color:var(--gold2)}
+#unitDesc{font-size:13px;color:#cfe8e0;line-height:1.45}
+#preview{font-size:13.5px;line-height:1.55;color:#d8efe8}
+#preview .big{font-size:17px;color:#fff}
+#preview .hit{color:var(--teal);font-weight:bold}
+#preview .dmg{color:var(--gold2);font-weight:bold}
+#preview .counter{color:var(--red)}
+#preview ul{margin:4px 0 0 17px;color:var(--muted);font-size:12.5px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.act{padding:10px 8px;font-size:14.5px}
+.act.armed{border-color:var(--purple);box-shadow:0 0 0 1px var(--purple);color:#ecd9ff}
+#terrainInfo{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:8px}
+#terrainInfo b{color:#d8efe8}
+#log{height:118px;overflow-y:auto;font-size:13px;line-height:1.55;padding-right:4px}
+#log div{border-bottom:1px dotted rgba(120,180,170,.18);padding:1.5px 0}
+#log .good{color:#7df0c2}#log .bad{color:#ffa294}#log .sys{color:var(--gold2)}#log .miss{color:#bcd8ff}
+#overlay{position:absolute;inset:34px 0 34px 0;display:flex;align-items:center;justify-content:center;
+  background:rgba(3,20,27,.72);border-radius:12px;z-index:5}
+#overlay.hidden{display:none}
+.card{max-width:560px;text-align:center;background:linear-gradient(180deg,#0e465a,#082c3a);
+  border:2px solid var(--gold);border-radius:18px;padding:30px 38px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.card h2{font-size:36px;letter-spacing:3px;color:var(--gold2);margin-bottom:10px}
+.card p{font-size:16px;line-height:1.6;color:#e6f4ef}
+.card .small{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.6}
+#ovStats{display:flex;justify-content:center;gap:10px;margin:16px 0;flex-wrap:wrap}
+#ovBtn{font-size:18px;padding:13px 30px;margin-top:8px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 4px}
+@media (max-width:1180px){main{flex-direction:column}#boardWrap{flex:none}#panel{width:100%}}

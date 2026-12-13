@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIDEWARDENS — 6 Wardens, 3 Reefs, 14 Foes, 3 Tides</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <div class="sigil" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>TIDEWARDENS</h1>
+        <p>6 Wardens &middot; 3 Reefs &middot; 14 Foes &middot; 3 Tides</p>
+      </div>
+    </div>
+    <div class="headstats">
+      <div class="stat"><label>Reef</label><strong id="hReef">1 / 3</strong></div>
+      <div class="stat"><label>Round</label><strong id="hRound">1</strong></div>
+      <div class="stat tide"><label>Tide</label><strong id="hTide">Low</strong></div>
+      <div class="stat"><label>Foes left</label><strong id="hFoes">4</strong></div>
+      <button id="btnSound" class="ghost" title="Toggle sound (M)">Sound on</button>
+      <button id="btnHelp" class="ghost" title="How to play (H)">How to play</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="boardWrap">
+      <div id="objective"><strong>Objective:</strong> <span id="objectiveText">Defeat every foe on the reef.</span>
+        <span id="tideNote"></span></div>
+      <canvas id="board" width="768" height="576" tabindex="0" aria-label="Tactics board, 12 by 9 grid"></canvas>
+      <div id="hint">Click a blue tile to move &middot; red tile = attack range &middot; hover a foe for the damage preview &middot;
+        <b>Arrows</b> cursor &middot; <b>Enter</b> confirm &middot; <b>1</b> attack <b>2</b> ability &middot; <b>U</b> undo move &middot; <b>Space</b> wait</div>
+      <div id="overlay" class="hidden">
+        <div class="card">
+          <h2 id="ovTitle">TIDEWARDENS</h2>
+          <p id="ovText"></p>
+          <div id="ovStats"></div>
+          <button id="ovBtn" class="primary">Deploy the Wardens</button>
+          <p class="small" id="ovSmall"></p>
+        </div>
+      </div>
+    </section>
+
+    <aside id="panel">
+      <section class="box" id="turnBox">
+        <h3>Turn order <span class="sub">fastest acts first</span></h3>
+        <div id="turnOrder"></div>
+      </section>
+
+      <section class="box" id="unitBox">
+        <h3 id="unitName">—</h3>
+        <div id="unitMeta"></div>
+        <div class="hpbar"><div id="unitHpFill"></div><span id="unitHpText"></span></div>
+        <div id="unitStats"></div>
+        <p id="unitDesc"></p>
+      </section>
+
+      <section class="box" id="previewBox">
+        <h3>Damage preview</h3>
+        <div id="preview">Hover or click a foe in range to see hit chance, damage and counter before you commit.</div>
+      </section>
+
+      <section class="box" id="actionBox">
+        <div class="actions">
+          <button id="btnAttack" class="act primary">1 · Attack</button>
+          <button id="btnAbility" class="act">2 · Ability</button>
+          <button id="btnUndo" class="act">U · Undo move</button>
+          <button id="btnWait" class="act warn">Space · Wait / End turn</button>
+        </div>
+        <div id="terrainInfo">Terrain: hover a tile. Coral &amp; kelp give cover; deep water blocks most units; the tide changes shallow water every 2 rounds.</div>
+      </section>
+
+      <section class="box grow" id="logBox">
+        <h3>Battle log</h3>
+        <div id="log"></div>
+      </section>
+    </aside>
+  </main>
+  <footer>An original reef-defence tactics game. Push foes into deep water, mark them with lantern light, crack their shells — then strike before the tide turns.</footer>
+</div>
+<script src="js/data.js"></script>
+<script src="js/board.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
