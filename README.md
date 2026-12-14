@@ -1,4 +1,4 @@
-# TIDEWARDENS — 8 Wardens, 6 Reefs, 36 Foes, 12 Relics, 3 Bosses, 3 Tides: mark, crack, chain, and shove them into the deep
+# TIDEWARDENS — hold the reef, shove them into the deep
 
 [![make.fun competition](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
 [![rank](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/pergijauheg/tidewardens-20261214/rank.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
@@ -36,6 +36,11 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 - **Honest previews** — hover a foe to see exact hit %, damage, crit, the
   counterattack, and *why*: kelp cover −20 hit, coral +1 armour, Lantern
   Mark +20 hit, Flood tide −10 in the shallows. The log explains every miss.
+- **Foe intent, always visible** — every foe wears its next move: ⚔ it can
+  reach and strike a Warden next turn, ➤ it is advancing on you, ★ a boss
+  whose rally aura holds its crew together. Teal rings are Wardens, red
+  rings are foes; the campaign strip above the board shows all six reefs
+  and where the three bosses wait.
 - **8 Warden classes** with distinct silhouettes and abilities that combo:
   Spearwarden (Piercing Thrust shoves foes into deep water or rock),
   Tidecaller (Mend + cleanse), Shellbreaker (Crack Shell: ignore armour,

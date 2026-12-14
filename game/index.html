@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TIDEWARDENS — 8 Wardens, 6 Reefs, 36 Foes, 12 Relics, 3 Bosses, 3 Tides</title>
+<title>TIDEWARDENS — hold the reef, shove them into the deep</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -13,7 +13,7 @@
       <div class="sigil" aria-hidden="true"><span></span></div>
       <div>
         <h1>TIDEWARDENS</h1>
-        <p>8 Wardens &middot; 6 Reefs &middot; 36 Foes &middot; 12 Relics &middot; 3 Bosses &middot; 3 Tides</p>
+        <p>Hold the reef &middot; mark &middot; crack &middot; chain &middot; shove them into the deep</p>
       </div>
     </div>
     <div class="headstats">
@@ -25,6 +25,19 @@
       <button id="btnHelp" class="ghost" title="How to play (H)">How to play</button>
     </div>
   </header>
+
+  <nav id="campaign" aria-label="Campaign: six reefs, three bosses">
+    <span class="campLabel">Campaign</span>
+    <span class="campNode" data-reef="0">1 · First Bell</span><span class="campLink"></span>
+    <span class="campNode" data-reef="1">2 · Kelp Cathedral</span><span class="campLink"></span>
+    <span class="campNode boss" data-reef="2">3 · Hermit Captain ★</span><span class="campLink"></span>
+    <span class="campNode" data-reef="3">4 · Sunken Causeway</span><span class="campLink"></span>
+    <span class="campNode boss" data-reef="4">5 · Mantis Matriarch ★</span><span class="campLink"></span>
+    <span class="campNode boss" data-reef="5">6 · Reef Leviathan ★</span>
+    <span class="comboChips" title="The combo every Warden feeds">
+      <b>Combo:</b> ◎ Mark <i>→</i> ✕ Crack <i>→</i> ⚡ Chain <i>→</i> ≋ Shove deep
+    </span>
+  </nav>
 
   <div id="relicBar" class="hidden" aria-label="Drafted relics"></div>
 
@@ -82,7 +95,7 @@
       </section>
     </aside>
   </main>
-  <footer>An original reef-defence tactics game: 8 Wardens, 6 reefs, 36 foes, 12 draftable relics, 3 bosses. Mark them, crack them, chain them, shove them into the deep — then strike before the tide turns.</footer>
+  <footer>Eight lantern Wardens, six reefs, three bosses, one turning tide. Every foe shows its intent — ⚔ it can strike next turn, ➤ it is coming for you. Strike before the tide turns.</footer>
 </div>
 <script src="js/data.js"></script>
 <script src="js/board.js"></script>

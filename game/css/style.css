@@ -103,3 +103,21 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 4px}
 .relicCard:hover{border-color:var(--gold2);box-shadow:0 0 16px rgba(242,193,78,.5);color:#fff}
 .relicCard b{color:var(--gold2);font-size:16px}
 .relicGlyph{font-size:30px;color:var(--gold2);text-shadow:0 2px 8px rgba(242,193,78,.6)}
+
+/* v3: campaign strip + combo chips — the campaign shape at a glance */
+#campaign{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 2px 9px;
+  padding:7px 12px;border:1px solid var(--line);border-radius:12px;
+  background:linear-gradient(90deg,rgba(13,66,84,.85),rgba(9,44,56,.9));font-size:12.5px}
+.campLabel{color:var(--gold2);font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;font-size:11px;margin-right:2px}
+.campNode{border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted);background:rgba(4,26,34,.55);white-space:nowrap}
+.campNode.boss{border-color:#8a5a2b;color:#e8c98a}
+.campNode.done{color:#7df0c2;border-color:#1fae8c}
+.campNode.now{color:#201503;background:linear-gradient(180deg,#ffd76e,#e0a52e);border-color:#ffe9a8;font-weight:bold;
+  box-shadow:0 0 12px rgba(242,193,78,.5)}
+.campLink{flex:0 0 14px;height:2px;background:var(--line);border-radius:2px}
+.comboChips{margin-left:auto;color:#d8efe8;white-space:nowrap}
+.comboChips b{color:var(--gold2);letter-spacing:1px;text-transform:uppercase;font-size:11px}
+.comboChips i{color:var(--teal);font-style:normal;font-weight:bold}
+/* v3: overlay card a touch smaller so the board stays visible around it */
+.card{max-width:520px;padding:24px 30px}
+.card h2{font-size:31px}

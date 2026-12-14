@@ -11,7 +11,11 @@
     var ch = TW.tileChar(G, x, y);
     var px = x * T, py = y * T, h = hash(x, y);
     var grad = ctx.createLinearGradient(px, py, px, py + T);
-    if (ch === '.') { grad.addColorStop(0, '#e8d9a0'); grad.addColorStop(1, '#d9c384'); }
+    if (ch === '.') {
+      var warm = (x + y) % 2 === 0;
+      grad.addColorStop(0, warm ? '#ecd9a2' : '#e2cd8e');
+      grad.addColorStop(1, warm ? '#d3b978' : '#c9ae6b');
+    }
     else if (ch === '~') { grad.addColorStop(0, G.tide === 2 ? '#1b7f9e' : '#37b6c9'); grad.addColorStop(1, '#177e9c'); }
     else if (ch === '=') { grad.addColorStop(0, '#0b4a6e'); grad.addColorStop(1, '#06334f'); }
     else if (ch === 'C') { grad.addColorStop(0, '#e9d49a'); grad.addColorStop(1, '#cdb279'); }
@@ -25,8 +29,24 @@
     ctx.save();
     ctx.beginPath(); ctx.rect(px, py, T, T); ctx.clip();
     if (ch === '.' || ch === 'C') {
-      ctx.fillStyle = 'rgba(146,116,58,.5)';
-      for (var i = 0; i < 5; i++) ctx.fillRect(px + 6 + hash(x * 9 + i, y) * 50, py + 6 + hash(x, y * 9 + i) * 50, 3, 2);
+      ctx.fillStyle = 'rgba(146,116,58,.55)';
+      for (var i = 0; i < 7; i++) ctx.fillRect(px + 6 + hash(x * 9 + i, y) * 50, py + 6 + hash(x, y * 9 + i) * 50, 3, 2);
+      /* scattered shells + starfish so open sand still reads as a reef */
+      if (ch === '.' && h > 0.72) {
+        var sx2 = px + 14 + h * 34, sy2 = py + 16 + hash(y, x) * 32;
+        ctx.strokeStyle = 'rgba(255,250,235,.9)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(sx2, sy2, 6, Math.PI, 0); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(sx2 - 6, sy2); ctx.lineTo(sx2 + 6, sy2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(sx2, sy2 - 6); ctx.lineTo(sx2, sy2); ctx.stroke();
+      } else if (ch === '.' && h < 0.16) {
+        var fx = px + 16 + h * 160, fy = py + 20 + hash(y + 3, x) * 26;
+        ctx.strokeStyle = 'rgba(232,120,60,.85)'; ctx.lineWidth = 3.4; ctx.lineCap = 'round';
+        for (var a2 = 0; a2 < 5; a2++) {
+          var ang = a2 / 5 * Math.PI * 2 - Math.PI / 2;
+          ctx.beginPath(); ctx.moveTo(fx, fy);
+          ctx.lineTo(fx + Math.cos(ang) * 8, fy + Math.sin(ang) * 8); ctx.stroke();
+        }
+      }
     }
     if (ch === '~' || ch === '=') {
       ctx.strokeStyle = ch === '=' ? 'rgba(140,220,255,.35)' : 'rgba(255,255,255,.55)';
@@ -457,11 +477,38 @@
         var ay = cy - 38 + Math.sin(time / 220) * 3;
         ctx.moveTo(cx - 8, ay); ctx.lineTo(cx + 8, ay); ctx.lineTo(cx, ay + 10); ctx.closePath(); ctx.fill();
       }
+      /* team ring under every unit: teal = Warden, red = foe, readable at a glance */
+      ctx.strokeStyle = u.side === 'warden' ? 'rgba(20,184,166,.95)' : 'rgba(220,60,40,.95)';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(cx, cy + 17, 21, 8, 0, 0, 7); ctx.stroke();
+      ctx.fillStyle = u.side === 'warden' ? 'rgba(20,184,166,.18)' : 'rgba(220,60,40,.16)';
+      ctx.beginPath(); ctx.ellipse(cx, cy + 17, 21, 8, 0, 0, 7); ctx.fill();
+
       ctx.save();
       if (u.acted && !isCur && G.phase === 'player') ctx.globalAlpha = 0.55;
       if (u.flash > 0) { ctx.shadowColor = '#fff'; ctx.shadowBlur = 22; }
+      /* v3: units drawn larger so silhouettes read in a screenshot */
+      ctx.translate(cx, cy + 6); ctx.scale(1.18, 1.18); ctx.translate(-cx, -(cy + 6));
       drawKind(ctx, u, cx, cy, time);
       ctx.restore();
+
+      /* foe intent: ⚔ can strike a Warden next turn, ➤ advancing, ⚑ support/boss aura */
+      if (u.side === 'foe' && G.phase !== 'over') {
+        var nearest = 99;
+        G.units.forEach(function (w) {
+          if (w.side === 'warden' && w.hp > 0) {
+            nearest = Math.min(nearest, Math.abs(w.x - u.x) + Math.abs(w.y - u.y));
+          }
+        });
+        var canStrike = nearest <= u.move + (u.range ? u.range[1] : 1);
+        var intent = u.boss ? '★' : canStrike ? '⚔' : '➤';
+        var ix = u.x * T + 13, iy = u.y * T + T - 24;
+        ctx.fillStyle = canStrike || u.boss ? 'rgba(160,30,20,.92)' : 'rgba(90,60,10,.88)';
+        ctx.beginPath(); ctx.arc(ix, iy, 9, 0, 7); ctx.fill();
+        ctx.strokeStyle = '#ffd9d0'; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 10px Trebuchet MS'; ctx.textAlign = 'center';
+        ctx.fillText(intent, ix, iy + 3.5); ctx.textAlign = 'left';
+      }
 
       /* side pennant + class glyph */
       ctx.fillStyle = u.side === 'warden' ? '#0e6e5c' : '#8f2f1d';

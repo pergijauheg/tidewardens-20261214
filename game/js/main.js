@@ -340,6 +340,12 @@
     $('hTide').textContent = TW.TIDES[G.tide].name;
     $('hFoes').textContent = alive('foe').length;
     $('tideNote').textContent = '· ' + TW.TIDES[G.tide].note;
+    /* campaign strip: done / current reef */
+    document.querySelectorAll('#campaign .campNode').forEach(function (node) {
+      var i = parseInt(node.getAttribute('data-reef'), 10);
+      node.classList.toggle('done', i < G.mapIndex);
+      node.classList.toggle('now', i === G.mapIndex);
+    });
     var rb = $('relicBar');
     if (G.relics.length) {
       rb.classList.remove('hidden');
@@ -363,7 +369,8 @@
 
     var shown = G.target || G.current;
     if (shown) {
-      $('unitName').textContent = shown.name + ' · ' + shown.cls + (shown.boss ? ' ★ BOSS' : '');
+      $('unitName').textContent = (shown.name === shown.cls ? shown.name : shown.name + ' · ' + shown.cls) +
+        (shown.boss ? ' ★ BOSS' : '');
       $('unitMeta').textContent = (shown.side === 'warden' ? 'Warden' : 'Foe') +
         (shown === G.current ? ' — acting now' : '') +
         ' · standing on ' + TW.terrainAt(G, shown.x, shown.y).name.toLowerCase();
@@ -639,7 +646,7 @@
       'Keys: arrows + Enter, 1 attack, 2 ability, U undo move, Space wait, M sound, H help.');
   }
 
-  /* ---------- staged scenes for screenshots (?shot=cover|relic|boss|victory) ---------- */
+  /* ---------- staged scenes for screenshots (?shot=cover|kelp|relic|boss) ---------- */
   function stageShot(name) {
     hideOverlay();
     $('log').innerHTML = '';
@@ -656,6 +663,31 @@
       G.busy = false;
       refreshPanel();
       showRelicDraft(2);
+      return;
+    }
+    if (name === 'kelp') {
+      /* Reef 2 mid-battle: Kelp Volley preview on a marked, cracked urchin */
+      G.relics = ['whetstone'];
+      loadMap(1, false);
+      place(G, 'archer', 6, 4); place(G, 'spear', 7, 3); place(G, 'scout', 5, 6);
+      place(G, 'breaker', 7, 5); place(G, 'tide', 5, 3); place(G, 'aegis', 6, 6);
+      place(G, 'squall', 5, 5); place(G, 'alchemist', 4, 4);
+      hurt(G, 'urchin', 10); hurt(G, 'spear', 8); hurt(G, 'jelly', 7);
+      find(G, 'urchin').status.marked = 2;
+      find(G, 'urchin').status.cracked = 2;
+      find(G, 'jelly').status.poison = 2;
+      G.round = 3; G.tide = 1; G.foesFelled = 4;
+      var archer = find(G, 'archer');
+      G.queue = [archer].concat(G.queue.filter(function (u) { return u !== archer; }));
+      G.queue.forEach(function (u, i) { u.acted = i > 4; });
+      G.qIndex = 0; G.current = archer; G.phase = 'player'; G.mode = 'ability';
+      G.target = find(G, 'urchin'); /* archer 6,4 -> urchin 9,4, volley range 2-3 */
+      G.hover = { x: 9, y: 4 };
+      log('Pip marks the urchin ◎. Odric cracks its shell ✕ (−3 armour).');
+      log('Fen poisons the jelly ☠ as it drifts through the kelp pillars.');
+      log('Yara lines up Kelp Volley through the curtain — cover will not save it…');
+      G.busy = false;
+      refreshPanel();
       return;
     }
     if (name === 'boss' || name === 'victory') {
